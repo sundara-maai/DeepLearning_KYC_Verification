@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kyc-dl-sundara"
+version = "1.0.0"
+description = "Intelligent KYC & Document Verification Pipeline with Multimodal Deep Learning"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    {name = "Sundara Moorthy Jeyaprakash", email = "sundara@mbzuai.ac.ae"}
+]
+license = {text = "MIT"}
+
+dependencies = [
+    # Core DL — let facenet-pytorch resolve compatible torch versions
+    "torch",
+    "torchvision",
+    "torchaudio",
+    "facenet-pytorch",
+    "ultralytics",
+    "torchmetrics",
+    # Data & ML
+    "scikit-learn",
+    "numpy",
+    "pandas",
+    "tqdm",
+    # Visualisation
+    "matplotlib",
+    "seaborn",
+    # Image processing & OCR
+    "pillow",
+    "opencv-python",
+    "pytesseract",
+    # Config & validation
+    "pydantic>=2.9.0,<3",
+    "pydantic-settings>=2.3.0,<3",
+    # Logging & CLI
+    "loguru",
+    "rich",
+    "typer",
+    # Web UI
+    "gradio>=4.0.0,<6",
+    # Utilities
+    "pyyaml",
+    "requests",
+    "tenacity",
+    # TensorBoard (Debugging DL Models)
+    "tensorboard",
+    # Dataset download (HuggingFace)
+    "datasets",
+    "huggingface-hub",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0,<9",
+    "pytest-cov>=6.0.0,<7",
+    "ruff>=0.7.0,<1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+exclude = [".git", "__pycache__", ".venv", "venv", ".pytest_cache", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--cov=src --cov-report=term-missing"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
