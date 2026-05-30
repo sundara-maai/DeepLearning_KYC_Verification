@@ -1,4 +1,4 @@
-# KYC_DL_SUNDARA
+# KYC_using deep learning
 
 **Intelligent KYC & Document Verification Pipeline with Multimodal Deep Learning**
 
